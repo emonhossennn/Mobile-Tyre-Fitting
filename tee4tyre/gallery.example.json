@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "image": "mobile-tyre-fitting-east-london.webp",
+      "title": "Mobile tyre fitting",
+      "location": "East London",
+      "alt": "New tyre fitted to a car in East London",
+      "service": "mobile-tyre-fitting"
+    },
+    {
+      "image": "https://your-image-host.example/your-photo.jpg",
+      "title": "Emergency tyre replacement",
+      "location": "West London",
+      "alt": "Replacement tyre fitted at a customer's vehicle",
+      "service": "emergency-tyre-replacement"
+    }
+  ]
+}
