@@ -1,0 +1,1 @@
+Place approved JPG, JPEG, PNG or WebP photos in this folder. See GALLERY_GUIDE.md.
