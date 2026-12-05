@@ -1,0 +1,1 @@
+Tee4Tyre Version 6 static design preview: open site/index.html after extracting. This is not the Django production app. To add photos, use the full source ZIP: upload photos into static/tee4tyre/jobs/ and edit gallery.json. Follow GALLERY_GUIDE.md in the source project, then rebuild preview with python preview/build_preview.py. No real client job photographs are included.

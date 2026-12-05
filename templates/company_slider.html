@@ -1,0 +1,47 @@
+{% if companies %}
+<section class="company-section" aria-labelledby="company-title">
+  <div class="wrap">
+    <div class="company-heading">
+      <div>
+        <span class="eyebrow blue-text">PROFESSIONAL RELATIONSHIPS</span>
+        <h2 id="company-title">Companies we've worked with.</h2>
+      </div>
+      <p class="company-count"><strong>{{ companies|length }}</strong> companies</p>
+    </div>
+
+    <div class="company-carousel" data-company-carousel data-duration="25000">
+      <div class="company-viewport" tabindex="0" role="region"
+        aria-label="Company logos — scroll or use the arrow controls">
+        <div class="company-track">
+          <ul class="company-list">
+            {% for company in companies %}
+            <li class="company-logo">
+              <img src="{{ company.image }}" alt="{{ company.name }}" width="150" height="76" loading="lazy"
+                decoding="async">
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="company-controls" hidden>
+        <button type="button" data-prev aria-label="Previous companies">←</button>
+        <button type="button" data-toggle aria-label="Pause automatic sliding">Pause</button>
+        <button type="button" data-next aria-label="Next companies">→</button>
+      </div>
+    </div>
+
+    <details class="company-all">
+      <summary>View all {{ companies|length }} companies</summary>
+      <ul>
+        {% for company in companies %}
+        <li>
+          <img src="{{ company.image }}" alt="" width="150" height="76" loading="lazy" decoding="async">
+          <span>{{ company.name }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </details>
+  </div>
+</section>
+{% endif %}

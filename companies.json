@@ -1,0 +1,68 @@
+{
+  "companies": [
+    {
+      "name": "Kenda",
+      "image": "Kenda.jpeg"
+    },
+    {
+      "name": "Accelera",
+      "image": "Accelera.jpeg"
+    },
+    {
+      "name": "Nexen",
+      "image": "Nexten.jpeg"
+    },
+    {
+      "name": "Kumho",
+      "image": "Kumho.jpeg"
+    },
+    {
+      "name": "Hankook",
+      "image": "Hankook.jpeg"
+    },
+    {
+      "name": "ToyoTires",
+      "image": "ToyoTires.jpeg"
+    },
+    {
+      "name": "BFGoodrich",
+      "image": "BFGoodrich.jpeg"
+    },
+    {
+      "name": "Continental",
+      "image": "Continental.jpeg"
+    },
+    {
+      "name": "Falken",
+      "image": "Falken.jpeg"
+    },
+    {
+      "name": "Bridgestone",
+      "image": "Bridgestone.jpeg"
+    },
+    {
+      "name": "Yokohama",
+      "image": "Yokohama.jpeg"
+    },
+    {
+      "name": "Goodyear",
+      "image": "GoodYeaar.jpeg"
+    },
+    {
+      "name": "Dunlop",
+      "image": "Dunlop.jpeg"
+    },
+    {
+      "name": "Pirelli",
+      "image": "pirelli.jpeg"
+    },
+    {
+      "name": "Michelin",
+      "image": "Michelin.jpeg"
+    },
+    {
+      "name": "Nankang",
+      "image": "Nankang.jpeg"
+    }
+  ]
+}
