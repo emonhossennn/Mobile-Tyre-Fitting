@@ -44,17 +44,17 @@
     root.querySelector('[data-next]').addEventListener('click', () => move(1));
     toggle.addEventListener('click', () => { position = viewport.scrollLeft; setPlaying(!playing); });
     viewport.addEventListener('pointerdown', () => setPlaying(false));
-    viewport.addEventListener('touchstart', () => setPlaying(false), {passive:true});
-    viewport.addEventListener('wheel', () => setPlaying(false), {passive:true});
-    viewport.addEventListener('keydown', e => { if (['ArrowLeft','ArrowRight','Home','End','PageUp','PageDown'].includes(e.key)) setPlaying(false); });
+    viewport.addEventListener('touchstart', () => setPlaying(false), { passive: true });
+    viewport.addEventListener('wheel', () => setPlaying(false), { passive: true });
+    viewport.addEventListener('keydown', e => { if (['ArrowLeft', 'ArrowRight', 'Home', 'End', 'PageUp', 'PageDown'].includes(e.key)) setPlaying(false); });
     root.addEventListener('mouseenter', () => { hovering = true; });
     root.addEventListener('mouseleave', () => { hovering = false; });
     viewport.addEventListener('focusin', () => { focused = true; });
     viewport.addEventListener('focusout', () => { focused = false; });
-    viewport.addEventListener('scroll', () => { if (!playing || hovering || focused) position = viewport.scrollLeft; }, {passive:true});
+    viewport.addEventListener('scroll', () => { if (!playing || hovering || focused) position = viewport.scrollLeft; }, { passive: true });
     reduced.addEventListener('change', e => { if (e.matches) setPlaying(false); });
     function frame(now) {
-      const dt = last ? Math.min(now-last, 80) : 0; last = now;
+      const dt = last ? Math.min(now - last, 80) : 0; last = now;
       if (looping && playing && !hovering && !focused && !document.hidden) {
         position = normalize(position - width * dt / duration);
         viewport.scrollLeft = position;

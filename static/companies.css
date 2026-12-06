@@ -1,27 +1,201 @@
+/* Company logo carousel */
+.company-section {
+    padding: 44px 0;
+    background: linear-gradient(150deg, #fff, #f2f5fa);
+    border-block: 1px solid #dce5ef
+}
+
+.company-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px
+}
+
+.company-heading h2 {
+    font-size: clamp(28px, 3.5vw, 43px);
+    margin: 7px 0 0
+}
+
+.company-count {
+    flex-shrink: 0;
+    border: 1px solid #dce5ef;
+    border-radius: 999px;
+    padding: 9px 16px;
+    color: #46566b;
+    background: white;
+    font-size: 13px
+}
+
+.company-count strong {
+    color: #0b1423;
+    font-size: 18px
+}
+
+.company-viewport {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    overscroll-behavior-x: contain;
+    direction: ltr;
+    scroll-behavior: auto
+}
+
+.company-viewport:focus-visible {
+    outline: 3px solid #168ce3;
+    outline-offset: 3px
+}
+
+.company-track {
+    display: flex;
+    width: max-content;
+    max-width: none
+}
+
+.company-list {
+    display: flex;
+    gap: 14px;
+    padding: 5px 14px 5px 0;
+    margin: 0;
+    list-style: none;
+    flex: none
+}
+
+.company-logo {
+    width: clamp(114px, 15vw, 188px);
+    height: 100px;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    border: 1px solid #dfe6ed;
+    border-radius: 13px;
+    box-shadow: 0 3px 10px #0b142308;
+    flex: none
+}
+
+.company-logo img,
+.company-all img {
+    width: 85%;
+    height: 72px;
+    object-fit: contain
+}
+
 .company-controls {
     display: flex;
     justify-content: center;
-    align-items: center;
-    gap: 8px;
-    margin-top: 18px;
+    gap: 10px;
+    margin-top: 14px
 }
 
 .company-controls[hidden] {
-    display: none;
+    display: none
 }
 
 .company-controls button {
-    border: none;
+    background: white;
+    border: 1px solid #c9d5e3;
+    border-radius: 9px;
+    color: #142338;
+    font-weight: 700;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 15px;
+    cursor: pointer
+}
+
+.company-controls button:hover {
+    background: #e8f0fa
+}
+
+.company-all {
+    margin-top: 12px;
+    border: 0;
+    padding: 8px 0
+}
+
+.company-all summary {
+    color: #075c9c;
+    font-size: 14px
+}
+
+.company-all ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+    margin: 16px 0 0;
+    padding: 0
+}
+
+.company-all li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    background: white;
+    border: 1px solid #dfe6ed;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere
+}
+
+.company-all img {
+    height: 64px
+}
+
+.company-carousel.is-looping .company-viewport {
+    scrollbar-width: none
+}
+
+.company-carousel.is-looping .company-viewport::-webkit-scrollbar {
+    display: none
+}
+
+@media(max-width:760px) {
+    .company-section {
+        padding: 32px 0
+    }
+
+    .company-heading {
+        align-items: flex-start;
+        gap: 10px;
+        flex-wrap: wrap
+    }
+
+    .company-count {
+        margin: 0
+    }
+
+    .company-logo {
+        width: clamp(108px, 37vw, 164px);
+        height: 84px
+    }
+
+    .company-logo img {
+        height: 58px
+    }
+}
+
+/* Compact controls; keep the slider's original layout and motion. */
+.company-controls {
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.company-controls button {
+    border: 1px solid #dce5ef;
     border-radius: 50%;
-    background: #e9eef5;
+    background: #fff;
     color: #142338;
     width: 44px;
     height: 44px;
     padding: 0;
     font-size: 18px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.25s ease;
+    transition: background .2s, color .2s;
 }
 
 .company-controls button[data-toggle] {
@@ -33,10 +207,10 @@
 
 .company-controls button:hover {
     background: #142338;
-    color: #ffffff;
+    color: #fff;
 }
 
-/* Optional: hide the "View all companies" section if you don't want it shown */
-.company-all {
-    display: none;
+.company-controls button:focus-visible {
+    outline: 3px solid #168ce3;
+    outline-offset: 3px;
 }
