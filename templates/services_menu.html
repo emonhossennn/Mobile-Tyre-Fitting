@@ -1,9 +1,19 @@
 <details class="service-menu">
-  <summary>Services <span class="service-menu-chevron" aria-hidden="true"></span></summary>
+  <summary>
+    Services
+    <span class="service-menu-chevron" aria-hidden="true">▾</span>
+  </summary>
+
   <ul class="service-menu-list">
-    <li><a class="service-menu-all" href="/services/">View all services</a></li>
     {% for service in nav_services %}
-    <li><a href="{{ service.url }}">{{ service.title }}</a></li>
+    <li>
+      <a href="{{ service.url }}">
+        {{ service.title }}
+      </a>
+    </li>
     {% endfor %}
+    <li>
+      <a href="/services/">View all services</a>
+    </li>
   </ul>
 </details>

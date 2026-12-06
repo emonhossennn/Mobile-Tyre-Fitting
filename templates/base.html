@@ -16,6 +16,7 @@
     <meta property="og:type" content="website">
     <link rel="icon" href="/static/tee4tyre/logo.webp">
     <link rel="stylesheet" href="/static/tee4tyre/site.css">
+    <link rel="stylesheet" href="/static/tee4tyre/services-menu.css">
     <link rel="stylesheet" href="/static/companies.css">
     <script type="application/ld+json">{{ schema_json|safe }}</script>
 </head>
@@ -46,7 +47,7 @@
 
             <nav id="navlinks" aria-label="Main navigation">
                 <a href="/">Home</a>
-                <a href="/services/">Services</a>
+                {% include "services_menu.html" %}
                 <a href="/areas/">Coverage</a>
                 <a href="/#reviews">Reviews</a>
                 <a href="/contact/">Contact</a>
@@ -83,7 +84,7 @@
 
             <div>
                 <h3>Explore</h3>
-                <a href="/services/">Our services</a>
+                {% include "services_menu.html" %}
                 <a href="/areas/">London coverage</a>
                 <a href="/about/">About us</a>
                 {% if gallery_available or show_gallery_empty %}<a href="/gallery/">Our recent work</a>{% endif %}
