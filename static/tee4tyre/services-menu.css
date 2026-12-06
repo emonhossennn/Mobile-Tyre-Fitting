@@ -1,0 +1,23 @@
+/* Expandable services navigation. Loaded after site.css. */
+.nav .service-menu { position: relative; border: 0; padding: 0; margin: 0; }
+.nav .service-menu > summary { display: flex; align-items: center; gap: 8px; list-style: none; cursor: pointer; font: inherit; white-space: nowrap; padding: 8px 0; }
+.nav .service-menu > summary::-webkit-details-marker { display: none; }
+.nav .service-menu > summary:focus-visible { outline: 3px solid #168ce3; outline-offset: 3px; }
+.service-menu-chevron { width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); margin-top: -4px; transition: transform .2s ease; }
+.service-menu[open] .service-menu-chevron { transform: rotate(225deg); margin-top: 4px; }
+.nav .service-menu-list { position: absolute; top: calc(100% + 8px); left: -16px; width: 290px; max-height: min(65vh, 530px); overflow-y: auto; overscroll-behavior: contain; list-style: none; margin: 0; padding: 7px; background: #fff; border: 1px solid #dbe2ec; border-radius: 13px; box-shadow: 0 18px 42px #0b142326; z-index: 25; }
+.nav .service-menu-list a { display: block; padding: 11px 13px; border-radius: 7px; font-size: 14px; font-weight: 600; line-height: 1.4; white-space: normal; }
+.nav .service-menu-list a::after { display: none; }
+.nav .service-menu-list a:hover, .nav .service-menu-list a:focus-visible { background: #edf5ff; color: #0863a8; }
+.nav .service-menu-list .service-menu-all { color: #0863a8; font-weight: 800; border-bottom: 1px solid #dbe2ec; }
+@media (max-width:760px) {
+  .nav nav.open { max-height: calc(100vh - 175px); max-height: calc(100dvh - 175px - env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; align-items: stretch; gap: 0; padding: 8px 18px 18px; }
+  .nav nav.open > a { padding: 13px 3px; border-bottom: 1px solid #e6eaf0; }
+  .nav nav.open > a::after { display: none; }
+  .nav .service-menu { width: 100%; flex-shrink: 0; border-bottom: 1px solid #e6eaf0; }
+  .nav .service-menu > summary { padding: 13px 3px; min-height: 44px; justify-content: space-between; }
+  .nav .service-menu-list { position: static; width: 100%; max-height: none; overflow: visible; background: #f3f7fb; border: 0; box-shadow: none; padding: 4px 8px; margin-bottom: 8px; }
+  .nav .service-menu-list a { min-height: 44px; padding: 12px 12px; border-bottom: 1px solid #dbe2ec; border-radius: 0; }
+  .nav .service-menu-list li:last-child a { border-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .service-menu-chevron { transition: none; } }
