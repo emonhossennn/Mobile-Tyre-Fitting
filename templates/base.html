@@ -28,6 +28,11 @@
 
     <link rel="icon" href="/static/tee4tyre/logo.webp">
     <link rel="stylesheet" href="/static/tee4tyre/site.css">
+
+    {% if ga_measurement_id %}
+    <link rel="stylesheet" href="/static/tee4tyre/analytics.css">
+    {% endif %}
+
     <link rel="stylesheet" href="/static/tee4tyre/services-menu.css">
     <link rel="stylesheet" href="/static/companies.css">
     <script type="application/ld+json">{{ schema_json|safe }}</script>
@@ -118,6 +123,13 @@
         <div class="wrap footbottom">
             <span>© Tee4Tyre · London, UK</span>
             <a href="/privacy/">Privacy information</a>
+
+            {% if ga_measurement_id %}
+            <button type="button" id="analytics-preferences" hidden>
+                Cookie preferences
+            </button>
+            {% endif %}
+
         </div>
     </footer>
 
@@ -139,6 +151,9 @@
     <script defer src="/static/companies.js"></script>
     {% if react_enabled %}
     <script type="module" src="/static/tee4tyre/enquiry.js"></script>{% endif %}
+
+    {% include "analytics.html" %}
+
 </body>
 
 </html>

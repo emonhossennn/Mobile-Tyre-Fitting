@@ -1,0 +1,12 @@
+{% if ga_measurement_id %}
+<section id="analytics-consent" class="analytics-consent" aria-labelledby="analytics-consent-title" data-measurement-id="{{ ga_measurement_id }}" hidden>
+  <h2 id="analytics-consent-title" tabindex="-1">Your privacy preferences</h2>
+  <p>With your permission, we use Google Analytics cookies to measure website visits and contact button clicks. You can reject optional analytics and still call or message us.</p>
+  <p>Analytics cookies last up to six months in this setup. Change your choice anytime using Cookie preferences in the footer. See our <a href="/privacy/">privacy information</a>.</p>
+  <div class="analytics-actions">
+    <button type="button" data-analytics-choice="reject">Reject analytics</button>
+    <button type="button" data-analytics-choice="accept">Accept analytics</button>
+  </div>
+</section>
+<script defer src="/static/tee4tyre/analytics.js"></script>
+{% endif %}

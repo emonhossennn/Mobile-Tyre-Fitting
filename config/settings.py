@@ -152,3 +152,12 @@ CSRF_COOKIE_SECURE = not DEBUG
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = 'DENY'
 SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
+
+# Google Analytics configuration
+GA_MEASUREMENT_ID = os.getenv(
+    'GA_MEASUREMENT_ID', ''
+).strip()
+
+GA_ENABLED = os.getenv(
+    'GA_ENABLED', '0'
+) == '1'

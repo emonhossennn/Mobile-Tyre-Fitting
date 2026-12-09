@@ -34,6 +34,10 @@ def context(request, title, description, **extra):
         "og_image",
         settings.SITE_URL + "/static/tee4tyre/logo.webp",
     )
+    extra.setdefault(
+        "ga_measurement_id",
+        settings.GA_MEASUREMENT_ID if settings.GA_ENABLED else "",
+    )
 
     schema = {
         "@context": "https://schema.org",
@@ -284,23 +288,37 @@ def privacy(request):
             paragraphs=[
                 "This website provides telephone and email links. WhatsApp opens an external messaging service. The postcode tool prepares an enquiry on your device and does not submit a booking to this website.",
                 "For information about how Tee4Tyre handles customer enquiries and service records, contact the business directly. External services have their own privacy terms.",
+                'When analytics is enabled, we use Google Analytics '
+'with your permission to understand website visits '
+'and contact button interactions. Analytics cookies '
+'last up to six months in our configuration. You can '
+'accept, reject or withdraw analytics consent through '
+'Cookie preferences in the website footer.',
             ],
             related=[],
         ),
     )
 
 
+
 def robots(request):
-    if not settings.SITE_INDEXABLE:
-        text = "User-agent: *\nDisallow: /\n"
-    else:
-        text = (
-            "User-agent: *\n"
-            "Disallow: /admin/\n"
-            "Disallow: /health/\n"
-            f"Sitemap: {settings.SITE_URL}/sitemap.xml\n"
+    lines = [
+        "User-agent: *",
+        "Disallow: /admin/",
+        "Disallow: /health/",
+    ]
+
+    if settings.SITE_INDEXABLE:
+        lines.append(
+            f"Sitemap: {settings.SITE_URL}/sitemap.xml"
         )
-    return HttpResponse(text, content_type="text/plain")
+
+    return HttpResponse(
+        "\n".join(lines) + "\n",
+        content_type="text/plain"
+    )
+
+    
 
 
 def sitemap(request):
