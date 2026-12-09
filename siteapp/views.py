@@ -28,21 +28,52 @@ def context(request, title, description, **extra):
     business = Business.objects.first() or BUSINESS
     name = business["name"] if isinstance(business, dict) else business.name
     phone = business["phone_e164"] if isinstance(business, dict) else business.phone_e164
+    email = business.get("email", "") if isinstance(business, dict) else getattr(business, "email", "")
     canonical = settings.SITE_URL + request.path
     extra.setdefault(
-    'og_image',
-    settings.SITE_URL + '/static/tee4tyre/logo.webp'
-)
+        "og_image",
+        settings.SITE_URL + "/static/tee4tyre/logo.webp",
+    )
 
     schema = {
         "@context": "https://schema.org",
         "@type": "AutomotiveBusiness",
+        "@id": settings.SITE_URL + "/#business",
         "name": name,
-        "url": settings.SITE_URL,
+        "url": settings.SITE_URL + "/",
         "telephone": phone,
-        "areaServed": {"@type": "City", "name": "London"},
+        "email": email,
+        "description": (
+            "24/7 mobile tyre fitting, tyre replacement, "
+            "puncture repair and roadside assistance "
+            "across Greater London."
+        ),
+        "logo": settings.SITE_URL + "/static/tee4tyre/logo.webp",
         "image": settings.SITE_URL + "/static/tee4tyre/logo.webp",
+        "areaServed": {
+            "@type": "AdministrativeArea",
+            "name": "Greater London",
+            "containedInPlace": {
+                "@type": "Country",
+                "name": "United Kingdom",
+            },
+        },
+        "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday",
+            ],
+            "opens": "00:00",
+            "closes": "23:59",
+        },
     }
+
     # Prevent closing script injection by escaping HTML-sensitive JSON characters.
     schema_json = (
         json.dumps(schema)
@@ -52,7 +83,7 @@ def context(request, title, description, **extra):
     )
 
     jobs = load_jobs()
-    extra.setdefault('nav_services', items(Service, 'services'))
+    extra.setdefault("nav_services", items(Service, "services"))
     return dict(
         business=business,
         title=title,
@@ -74,7 +105,7 @@ def home(request):
         context(
             request,
             "24/7 Mobile Tyre Fitting London | Tee4Tyre",
-            "Need 24/7 mobile tyre fitting in London? Tee4Tyre offers tyre replacement, puncture repair and roadside assistance across Greater London. Call or WhatsAp us" ,
+            "Need 24/7 mobile tyre fitting in London? Tee4Tyre offers tyre replacement, puncture repair and roadside assistance across Greater London. Call or WhatsApp us",
             services=items(Service, "services"),
             areas=items(Area, "areas"),
             reviews=Review.objects.filter(published=True),
@@ -153,7 +184,7 @@ def detail(request, model, slug, base):
     cross_index_label = ""
 
     if model is Service:
-        cross_links = items(Area, 'areas')
+        cross_links = items(Area, "areas")
         cross_title = "Explore our London coverage"
         cross_index_url = "/areas/"
         cross_index_label = "View all London service areas"
@@ -167,8 +198,8 @@ def detail(request, model, slug, base):
         }
 
         cross_links = [
-            i for i in items(Service, 'services')
-            if i['slug'] in featured_slugs
+            i for i in items(Service, "services")
+            if i["slug"] in featured_slugs
         ]
 
         cross_title = f"Mobile tyre services in {o.title}"
@@ -177,23 +208,23 @@ def detail(request, model, slug, base):
 
     return render(
         request,
-        'detail.html',
+        "detail.html",
         context(
             request,
-            o.seo_title or o.title + ' | Tee4Tyre',
+            o.seo_title or o.title + " | Tee4Tyre",
             o.seo_description or o.summary,
             heading=o.title,
             intro=o.summary,
-            paragraphs=o.body.split('\n\n'),
+            paragraphs=o.body.split("\n\n"),
             related=[
                 i for i in items(model, base)
-                if i['slug'] != slug
+                if i["slug"] != slug
             ],
             cross_links=cross_links,
             cross_title=cross_title,
             cross_index_url=cross_index_url,
             cross_index_label=cross_index_label,
-        )
+        ),
     )
 
 
