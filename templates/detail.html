@@ -1,1 +1,52 @@
-{% extends "base.html" %}{% block content %}<section class="innerhero"><div class="wrap"><div class="eyebrow lightblue">TEE4TYRE / LONDON</div><h1>{{ heading }}</h1><p>{{ intro }}</p></div></section><section class="section wrap detailgrid"><article class="prose">{% for p in paragraphs %}<p>{{ p }}</p>{% endfor %}{% include "contact_buttons.html" %}</article>{% include "enquiry.html" %}</section>{% if related %}<section class="section wrap"><h2>Explore more</h2><div class="servicegrid">{% for s in related %}<a class="servicecard" href="{{ s.url }}"><h3>{{ s.title }}</h3><p>{{ s.summary }}</p><span class="learn">Read more →</span></a>{% endfor %}</div></section>{% endif %}{% endblock %}
+{% extends "base.html" %}
+
+{% block content %}
+<section class="innerhero">
+    <div class="wrap">
+        <div class="eyebrow lightblue">TEE4TYRE / LONDON</div>
+        <h1>{{ heading }}</h1>
+        <p>{{ intro }}</p>
+    </div>
+</section>
+
+<section class="section wrap detailgrid">
+    <article class="prose">
+        {% for p in paragraphs %}
+        <p>{{ p }}</p>
+        {% endfor %}
+        {% include "contact_buttons.html" %}
+    </article>
+
+    {% include "enquiry.html" %}
+</section>
+
+{% if cross_links %}
+<section class="section wrap seo-crosslinks">
+    <h2>{{ cross_title }}</h2>
+    <div class="seo-linkgrid">
+        {% for link in cross_links %}
+        <a class="seo-linkcard" href="{{ link.url }}">
+            <span>{{ link.title }}</span>
+            <span aria-hidden="true">↗</span>
+        </a>
+        {% endfor %}
+    </div>
+    <a class="seo-viewall" href="{{ cross_index_url }}">{{ cross_index_label }} →</a>
+</section>
+{% endif %}
+
+{% if related %}
+<section class="section wrap">
+    <h2>Explore more</h2>
+    <div class="servicegrid">
+        {% for s in related %}
+        <a class="servicecard" href="{{ s.url }}">
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.summary }}</p>
+            <span class="learn">Read more →</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

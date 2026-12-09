@@ -145,19 +145,55 @@ def blog(request):
 
 
 def detail(request, model, slug, base):
-    obj = get_object_or_404(model, slug=slug, published=True)
+    o = get_object_or_404(model, slug=slug, published=True)
+
+    cross_links = []
+    cross_title = ""
+    cross_index_url = ""
+    cross_index_label = ""
+
+    if model is Service:
+        cross_links = items(Area, 'areas')
+        cross_title = "Explore our London coverage"
+        cross_index_url = "/areas/"
+        cross_index_label = "View all London service areas"
+
+    elif model is Area:
+        featured_slugs = {
+            "mobile-tyre-fitting",
+            "mobile-tyre-repair",
+            "mobile-tyre-replacement",
+            "emergency-tyre-replacement",
+        }
+
+        cross_links = [
+            i for i in items(Service, 'services')
+            if i['slug'] in featured_slugs
+        ]
+
+        cross_title = f"Mobile tyre services in {o.title}"
+        cross_index_url = "/services/"
+        cross_index_label = "View all mobile tyre and roadside services"
+
     return render(
         request,
-        "detail.html",
+        'detail.html',
         context(
             request,
-            obj.seo_title or obj.title + " | Tee4Tyre",
-            obj.seo_description or obj.summary,
-            heading=obj.title,
-            intro=obj.summary,
-            paragraphs=obj.body.split("\n\n"),
-            related=[i for i in items(model, base) if i["slug"] != slug],
-        ),
+            o.seo_title or o.title + ' | Tee4Tyre',
+            o.seo_description or o.summary,
+            heading=o.title,
+            intro=o.summary,
+            paragraphs=o.body.split('\n\n'),
+            related=[
+                i for i in items(model, base)
+                if i['slug'] != slug
+            ],
+            cross_links=cross_links,
+            cross_title=cross_title,
+            cross_index_url=cross_index_url,
+            cross_index_label=cross_index_label,
+        )
     )
 
 
