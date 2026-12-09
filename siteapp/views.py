@@ -29,6 +29,10 @@ def context(request, title, description, **extra):
     name = business["name"] if isinstance(business, dict) else business.name
     phone = business["phone_e164"] if isinstance(business, dict) else business.phone_e164
     canonical = settings.SITE_URL + request.path
+    extra.setdefault(
+    'og_image',
+    settings.SITE_URL + '/static/tee4tyre/logo.webp'
+)
 
     schema = {
         "@context": "https://schema.org",
@@ -48,7 +52,7 @@ def context(request, title, description, **extra):
     )
 
     jobs = load_jobs()
-
+    extra.setdefault('nav_services', items(Service, 'services'))
     return dict(
         business=business,
         title=title,
@@ -70,7 +74,7 @@ def home(request):
         context(
             request,
             "24/7 Mobile Tyre Fitting London | Tee4Tyre",
-            "Mobile tyre fitting, puncture repair and roadside assistance across London. Call Tee4Tyre for a quote and availability.",
+            "Need 24/7 mobile tyre fitting in London? Tee4Tyre offers tyre replacement, puncture repair and roadside assistance across Greater London. Call or WhatsAp us" ,
             services=items(Service, "services"),
             areas=items(Area, "areas"),
             reviews=Review.objects.filter(published=True),
