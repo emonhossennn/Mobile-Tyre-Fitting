@@ -8,7 +8,18 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 LOG = logging.getLogger(__name__)
 IMAGE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*\.(?:jpg|jpeg|png|webp)", re.I)
-SERVICE_SLUGS = {"mobile-tyre-fitting", "mobile-tyre-repair", "emergency-tyre-replacement", "battery-replacement", "jump-start", "emergency-fuel-delivery"}
+SERVICE_SLUGS = {
+    "mobile-tyre-fitting",
+    "mobile-tyre-repair",
+    "mobile-tyre-replacement",
+    "emergency-tyre-replacement",
+    "locking-nut-removal",
+    "onsite-tyre-fitting",
+    "premium-tyre-service",
+    "jump-start",
+    "battery-replacement",
+    "emergency-fuel-delivery",
+}
 
 
 def load_jobs(root=ROOT, strict=False):

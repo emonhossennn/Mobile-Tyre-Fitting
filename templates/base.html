@@ -88,7 +88,8 @@
                 <a class="footbrand"
                     href="{% if business.whatsapp %}https://wa.me/{{ business.whatsapp }}{% else %}tel:{{ business.phone_e164 }}{% endif %}"
                     aria-label="Contact Tee4Tyre">
-                    <img class="footlogo" src="/static/tee4tyre/logo.webp" alt="Tee4Tyre" width="180" height="100">
+                    <img class="footlogo" src="/static/tee4tyre/logo.webp" alt="Tee4Tyre" width="180" height="100"
+                        loading="lazy" decoding="async">
                 </a>
                 <p>Mobile tyre and roadside assistance across all 32 London boroughs and the City of London. Contact us
                     to confirm availability.</p>
