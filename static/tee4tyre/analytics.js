@@ -21,13 +21,13 @@
     try {
       const saved = JSON.parse(localStorage.getItem(key));
       if (saved && saved.expires > Date.now() &&
-          ['accept', 'reject'].includes(saved.choice)) return saved.choice;
+        ['accept', 'reject'].includes(saved.choice)) return saved.choice;
     } catch (_) { /* Storage can be unavailable. Default to no consent. */ }
     return null;
   }
   function saveChoice(value) {
     try {
-      localStorage.setItem(key, JSON.stringify({choice: value, expires: Date.now() + lifetime}));
+      localStorage.setItem(key, JSON.stringify({ choice: value, expires: Date.now() + lifetime }));
     } catch (_) { /* Choice still applies for this page. */ }
   }
   function removeAnalyticsCookies() {
@@ -55,7 +55,7 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('consent', 'default', denied);
-    window.gtag('consent', 'update', {...denied, analytics_storage: 'granted'});
+    window.gtag('consent', 'update', { ...denied, analytics_storage: 'granted' });
     window.gtag('js', new Date());
     window.gtag('config', id, {
       allow_google_signals: false,
@@ -89,17 +89,29 @@
     try {
       const url = new URL(destination, location.href);
       if (url.protocol === 'whatsapp:' ||
-          (url.protocol === 'https:' && ['wa.me', 'api.whatsapp.com', 'web.whatsapp.com', 'whatsapp.com', 'www.whatsapp.com'].includes(url.hostname))) return 'whatsapp_click';
+        (url.protocol === 'https:' && ['wa.me', 'api.whatsapp.com', 'web.whatsapp.com', 'whatsapp.com', 'www.whatsapp.com'].includes(url.hostname))) return 'whatsapp_click';
     } catch (_) { /* Not a supported contact link. */ }
     return null;
   }
+
+
+  document.addEventListener('tee4tyre:contact', event => {
+    if (choice !== 'accept' || !started || !window.gtag) return;
+
+    const name = event.detail;
+
+    if (name === 'phone_click' || name === 'whatsapp_click') {
+      window.gtag('event', name, { send_to: id });
+    }
+  });
+
   // Count link activation, not a completed call or sent WhatsApp message.
   document.addEventListener('click', event => {
     if (choice !== 'accept' || !started || !window.gtag) return;
     const anchor = event.target.closest?.('a[href]');
     if (!anchor) return;
     const name = eventFor(anchor.getAttribute('href'));
-    if (name) window.gtag('event', name, {send_to: id});
+    if (name) window.gtag('event', name, { send_to: id });
   }, true);
   panel.querySelectorAll('[data-analytics-choice]').forEach(button => {
     button.addEventListener('click', () => applyChoice(button.dataset.analyticsChoice));
