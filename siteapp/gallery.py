@@ -19,6 +19,9 @@ SERVICE_SLUGS = {
     "jump-start",
     "battery-replacement",
     "emergency-fuel-delivery",
+    "emergency-tyre-repair",
+"roadside-tyre-assistance",
+"tyre-place-near-me",
 }
 
 

@@ -3075,3 +3075,31 @@ details p {
     padding: 14px 16px;
   }
 }
+
+/* Client update — green 24/7 availability badge */
+
+.hero-tag {
+  background: linear-gradient(120deg,
+      #073d2a,
+      #087b4c);
+  border-color: #45d99a70;
+  color: #eafff3;
+  box-shadow:
+    0 6px 25px #087b4c35,
+    inset 0 1px 0 #ffffff12;
+}
+
+.hero-tag .status-dot {
+  background: #5df2b5;
+  box-shadow:
+    0 0 0 4px #5df2b520,
+    0 0 14px #5df2b565;
+}
+
+@keyframes statusGlow {
+  50% {
+    box-shadow:
+      0 0 0 6px #5df2b515,
+      0 0 18px #5df2b580;
+  }
+}
