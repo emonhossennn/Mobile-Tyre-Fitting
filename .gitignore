@@ -1,9 +1,26 @@
-.venv/
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+
+# Local databases
+db.sqlite3
+*.sqlite3
+*.sqlite3-*
+
+# Python
 __pycache__/
 *.pyc
-.env
-db.sqlite3
-staticfiles/
-frontend/node_modules/
 
+# Virtual environments
 venv/
+.venv/
+env/
+
+# Logs
+*.log
+
+# Frontend & build artifacts
+frontend/node_modules/
+staticfiles/
+lighthouse-report.html

@@ -10,9 +10,9 @@ class SiteTests(TestCase):
     def test_reviews_can_be_hidden(self):
         Review.objects.filter(name='Zee').update(published=False); self.assertNotContains(self.client.get('/'),'Zee')
     def test_seed_is_idempotent(self):
-        call_command('seed_site'); self.assertEqual(Service.objects.count(),6); self.assertEqual(Review.objects.count(),3)
+        call_command('seed_site'); self.assertEqual(Service.objects.count(),13); self.assertEqual(Review.objects.count(),3)
     def test_listings(self):
-        self.assertContains(self.client.get('/services/'),'Battery supply'); self.assertContains(self.client.get('/areas/'),'Hillingdon'); self.assertContains(self.client.get('/areas/'),'City of London')
+        self.assertContains(self.client.get('/services/'),'Battery Supply and Fitting'); self.assertContains(self.client.get('/areas/'),'Hillingdon'); self.assertContains(self.client.get('/areas/'),'City of London')
     @override_settings(SITE_INDEXABLE=True)
     def test_sitemap(self): self.assertContains(self.client.get('/sitemap.xml'),'/services/mobile-tyre-fitting/')
     @override_settings(SITE_INDEXABLE=False)

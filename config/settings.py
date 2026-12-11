@@ -161,3 +161,50 @@ GA_MEASUREMENT_ID = os.getenv(
 GA_ENABLED = os.getenv(
     'GA_ENABLED', '0'
 ) == '1'
+
+
+# -------------------------------------------
+# Production security configuration
+# -------------------------------------------
+
+DJANGO_PRODUCTION = os.getenv(
+    "DJANGO_PRODUCTION", "0"
+) == "1"
+
+if DJANGO_PRODUCTION:
+    DEBUG = False
+
+    SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
+
+    ALLOWED_HOSTS = [
+        "tee4tyre.com",
+        "www.tee4tyre.com",
+    ]
+
+    CSRF_TRUSTED_ORIGINS = [
+        "https://tee4tyre.com",
+        "https://www.tee4tyre.com",
+    ]
+
+    SECURE_SSL_REDIRECT = os.getenv(
+        "DJANGO_SSL_REDIRECT", "0"
+    ) == "1"
+
+    SESSION_COOKIE_SECURE = True
+    SESSION_COOKIE_HTTPONLY = True
+    SESSION_COOKIE_SAMESITE = "Lax"
+
+    CSRF_COOKIE_SECURE = True
+    CSRF_COOKIE_SAMESITE = "Lax"
+
+    SECURE_HSTS_SECONDS = int(
+        os.getenv("DJANGO_HSTS_SECONDS", "0")
+    )
+
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+    SECURE_HSTS_PRELOAD = False
+
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+
+    X_FRAME_OPTIONS = "DENY"
